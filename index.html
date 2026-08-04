@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Local-first IGCSE and A Level mathematics, physics, chemistry and biology tutor." />
+  <title>tutor Chatbot · Local Tutor</title>
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-brand">
+        <div class="brand-mark">∫</div>
+        <div>
+          <p class="eyebrow">Local computer sign-in</p>
+          <h1 id="loginTitle">tutor Chatbot</h1>
+          <p id="loginSubtitle">Maths, physics, chemistry and biology for IGCSE, AS and A Level. မြန်မာ/English supported.</p><label class="login-language">Language / ဘာသာစကား <select id="loginLanguageSelect"><option value="en">English</option><option value="mm">မြန်မာ</option></select></label>
+        </div>
+      </div>
+
+      <div class="device-panel">
+        <div>
+          <span id="deviceIdLabel" class="small-label">This computer's Device ID</span>
+          <strong id="detectedDeviceId">Detecting…</strong>
+        </div>
+        <button id="copyDeviceId" class="ghost-btn" type="button">Copy</button>
+      </div>
+
+      <p id="deviceBindingStatus" class="binding-status" role="status">Checking secure device binding…</p>
+
+      <form id="loginForm" class="login-form">
+        <label>
+          Chatbot ID
+          <input id="chatbotIdInput" type="text" autocomplete="username" maxlength="24" placeholder="TCB-XXXX-XXXX-XXXX-XXXX" />
+        </label>
+        <label>
+          PIN
+          <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" minlength="6" maxlength="12" pattern="[0-9]{6,12}" required placeholder="6–12 digits" />
+        </label>
+        <button id="loginButton" class="primary-btn full-width" type="submit">Sign in</button>
+        <button id="showRegistrationButton" class="secondary-btn full-width" type="button">Create a new Chatbot ID</button>
+        <p id="loginError" class="error-text" role="alert"></p>
+      </form>
+
+      <form id="registrationForm" class="login-form hidden">
+        <h2>Create a local user</h2>
+        <p class="form-note">Each person receives a unique Chatbot ID that works only on this computer.</p>
+        <label>
+          Display name
+          <input id="displayNameInput" type="text" autocomplete="name" maxlength="50" required placeholder="Your name" />
+        </label>
+        <label>
+          New PIN
+          <input id="newPinInput" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="12" pattern="[0-9]{6,12}" required placeholder="6–12 digits" />
+        </label>
+        <label>
+          Email <span class="optional-text">optional, stored as a local hash</span>
+          <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label>
+          Phone number <span class="optional-text">optional, stored as a local hash</span>
+          <input id="phoneInput" type="tel" autocomplete="tel" placeholder="+95…" />
+        </label>
+        <button id="registerButton" class="primary-btn full-width" type="submit">Create Chatbot ID</button>
+        <button id="cancelRegistrationButton" class="ghost-btn full-width" type="button">Back to sign in</button>
+        <p id="registrationError" class="error-text" role="alert"></p>
+      </form>
+
+      <section id="registrationResult" class="registration-result hidden" aria-live="polite">
+        <h2>Save these details</h2>
+        <p>Your Chatbot ID is unique to this person and this computer.</p>
+        <span class="small-label">Chatbot ID</span>
+        <strong id="newChatbotId"></strong>
+        <span class="small-label">One-time recovery code</span>
+        <strong id="newRecoveryCode"></strong>
+        <p class="privacy-note">The recovery code is shown only once. Email and phone are not ownership-verified in offline mode.</p>
+        <button id="copyAccountDetails" class="secondary-btn full-width" type="button">Copy ID and recovery code</button>
+        <button id="continueAfterRegistration" class="primary-btn full-width" type="button">Continue to tutor</button>
+      </section>
+
+      <details id="recoveryGuide" class="id-guide">
+        <summary>Forgot your PIN?</summary>
+        <form id="recoveryForm" class="login-form recovery-form">
+          <label>Chatbot ID<input id="recoveryChatbotId" type="text" maxlength="24" placeholder="TCB-XXXX-XXXX-XXXX-XXXX" required /></label>
+          <label>Recovery code<input id="recoveryCodeInput" type="text" maxlength="23" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" required /></label>
+          <label>New PIN<input id="recoveryNewPin" type="password" inputmode="numeric" minlength="6" maxlength="12" pattern="[0-9]{6,12}" placeholder="6–12 digits" required /></label>
+          <button id="recoverButton" class="secondary-btn full-width" type="submit">Reset PIN</button>
+          <p id="recoveryError" class="error-text" role="alert"></p>
+        </form>
+      </details>
+
+      <details class="id-guide">
+        <summary>How IDs and contact details work</summary>
+        <p>The Device ID is generated from this computer. Every local person receives a separate Chatbot ID derived from that Device ID plus a random user identity.</p>
+        <p>Signing in requires the Chatbot ID and PIN on the same enrolled computer. Copying the enrolled installation to another device remains blocked.</p>
+        <p class="privacy-note">Raw hardware identifiers never leave the computer. Optional email and phone values are converted to one-way hashes. They are not verified or used to send messages unless an external service is configured later.</p>
+      </details>
+    </section>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">∫</div>
+        <div>
+          <h1 id="appBrandName">tutor Chatbot</h1>
+          <p>IGCSE & A Level Tutor</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav-btn active" data-view="tutor">Tutor</button>
+        <button class="nav-btn" data-view="files">PDF Library</button>
+        <button class="nav-btn" data-view="graph">Graph Lab</button>
+        <button class="nav-btn" data-view="periodic">Periodic Table</button>
+        <button class="nav-btn" data-view="practice">Practice</button>
+        <button class="nav-btn" data-view="about">Settings</button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-line"><span>Local solver</span><strong id="localStatus">Checking…</strong></div>
+        <div class="status-line"><span>Free web</span><strong id="webStatus">Permission only</strong></div>
+        <div class="storage-mini">
+          <div><span>Local storage</span><strong id="storageMiniText">0 MB / 1.5 GB</strong></div>
+          <div class="meter"><i id="storageMiniBar"></i></div>
+        </div>
+        <button id="logoutButton" class="sidebar-link">Sign out</button>
+      </div>
+    </aside>
+
+    <main>
+      <div id="storageWarningBanner" class="storage-warning hidden" role="alert" aria-live="assertive">
+        <div class="storage-warning-copy">
+          <strong>Storage cleanup reminder</strong>
+          <span id="storageWarningText">Local storage is above 600 MB. Open Settings and delete unused PDFs or files.</span>
+        </div>
+        <div class="storage-warning-actions">
+          <button id="storageWarningSettings" class="warning-btn" type="button">Open Settings</button>
+          <button id="storageWarningDismiss" class="warning-btn subtle" type="button">Dismiss</button>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local-first learning workspace</p>
+          <h2 id="pageTitle">Ask the Tutor</h2>
+        </div>
+        <div class="topbar-tools">
+          <label class="compact-select"><span id="languageLabel">Language</span>
+            <select id="languageSelect" aria-label="Interface language">
+              <option value="en">English</option>
+              <option value="mm">မြန်မာ</option>
+            </select>
+          </label>
+          <label class="compact-select"><span id="encodingLabel">Input</span>
+            <select id="encodingSelect" aria-label="Burmese input encoding">
+              <option value="auto">Auto Unicode/Zawgyi</option>
+              <option value="unicode">Unicode</option>
+              <option value="zawgyi">Zawgyi</option>
+            </select>
+          </label>
+        <div class="timer-card" aria-label="Study timer">
+          <div>
+            <span>Study timer</span>
+            <strong id="timerDisplay">00:00:00</strong>
+          </div>
+          <button id="timerStart" class="timer-button">Start</button>
+          <button id="timerStop" class="timer-button" disabled>Stop</button>
+          <button id="timerReset" class="timer-button subtle">Reset</button>
+        </div>
+        </div>
+      </header>
+
+      <section id="tutor" class="view active">
+        <div class="chat-workspace-bar">
+          <div id="chatTabs" class="chat-tabs" role="tablist" aria-label="Live chats"></div>
+          <button id="newChatButton" class="new-chat-tab" type="button">＋ New chat</button>
+          <span id="chatLimitLabel" class="chat-limit">1 / 8 live</span>
+        </div>
+        <div class="tutor-layout">
+          <article class="card composer-card">
+            <div class="card-title-row">
+              <div>
+                <p class="eyebrow">Question setup</p>
+                <h3>Maths, physics, chemistry or biology</h3>
+              </div>
+              <span class="workspace-badge">8 live chats supported</span>
+            </div>
+
+            <div class="form-grid two">
+              <label>
+                Subject
+                <select id="subjectSelect">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                </select>
+              </label>
+              <label>
+                Level
+                <select id="levelSelect">
+                  <option>IGCSE</option>
+                  <option selected>AS Level</option>
+                  <option>A Level</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Topic
+              <select id="topicSelect"></select>
+            </label>
+
+            <div class="web-permission-card">
+              <div class="web-permission-head">
+                <div>
+                  <strong>Optional free live web search</strong>
+                  <span>No OpenAI or paid API. Four public searches per chat, with local STEM filtering.</span>
+                </div>
+                <span id="webSearchRemaining" class="web-counter">4 of 4 left</span>
+              </div>
+              <label class="permission-row"><input id="webPermission" type="checkbox" /> Allow web search for this chat</label>
+              <label class="permission-row secondary"><input id="webSearchNext" type="checkbox" disabled /> Use 1 search for the next question</label>
+              <p id="webPermissionNote">Your question leaves this computer only when both boxes are checked. Maths, physics, chemistry and biology snippets are routed to local calculators; other results stay for manual review.</p>
+            </div>
+
+            <div id="pdfDropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload PDFs">
+              <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden />
+              <div class="drop-icon">PDF</div>
+              <div>
+                <strong>Drop up to 3 PDFs here</strong>
+                <span>or click to choose files · combined maximum 25 MB</span>
+              </div>
+            </div>
+            <div id="selectedFiles" class="selected-files"></div>
+            <p id="pdfSelectionStatus" class="selection-status">0 of 3 PDFs selected · 0 B of 25 MB</p>
+            <p id="uploadError" class="error-text"></p>
+
+            <label class="question-label" for="questionInput">Your question</label>
+            <textarea id="questionInput" rows="7" placeholder="Example: A 4 kg object accelerates at 3 m/s². Find the force and show the variables."></textarea>
+
+            <div class="example-row">
+              <button class="example-chip" data-subject="Mathematics" data-example="Solve 3x + 7 = 25 for x and check the answer.">Solve equation</button>
+              <button class="example-chip" data-subject="Mathematics" data-example="Differentiate y = (2x + 5)^3 with respect to x.">Differentiate</button>
+              <button class="example-chip" data-subject="Physics" data-example="A force acts on a mass of 4 kg and produces an acceleration of 3 m/s^2. Find the force.">Force</button>
+              <button class="example-chip" data-subject="Physics" data-example="A wave has frequency 12 Hz and wavelength 2.5 m. Calculate its speed.">Wave speed</button>
+              <button class="example-chip" data-subject="Chemistry" data-example="Balance the equation Fe + O2 -> Fe2O3 and explain the coefficients.">Balance equation</button>
+              <button class="example-chip" data-subject="Chemistry" data-example="Calculate the molar mass of H2SO4 and show each element contribution.">Molar mass</button>
+              <button class="example-chip" data-subject="Biology" data-example="A cell image is 48 mm long and the actual cell is 60 µm long. Calculate magnification.">Magnification</button>
+              <button class="example-chip" data-subject="Biology" data-example="The recessive phenotype frequency is 0.09. Calculate p, q and the carrier frequency using Hardy-Weinberg.">Hardy–Weinberg</button>
+            </div>
+
+            <div class="action-row">
+              <button id="askTutorButton" class="primary-btn">Send question</button>
+              <button id="clearQuestionButton" class="secondary-btn">Clear</button>
+            </div>
+            <p class="mode-note"><strong>Local Free</strong> handles recognised maths, physics, chemistry and biology questions without internet. Optional live search is permission-based and limited to four searches per chat. Only STEM results enter calculators; unrelated results remain manual.</p>
+          </article>
+
+          <article class="card chat-card">
+            <div class="chat-header">
+              <div>
+                <p class="eyebrow">Tutor conversation</p>
+                <h3>Step-by-step answers</h3>
+              </div>
+              <span id="answerSource" class="source-badge">Ready</span>
+            </div>
+            <div id="chatLog" class="chat-log" aria-live="polite">
+              <div class="welcome-state">
+                <div class="welcome-icon">ƒ</div>
+                <h4>Ready when you are.</h4>
+                <p>Type a question or attach a PDF. The tutor can solve maths, physics, chemistry and biology problems, balance equations, define variables and check the answer.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="files" class="view">
+        <div class="files-layout">
+          <article class="card storage-card">
+            <p class="eyebrow">Local computer storage</p>
+            <h3>PDF Library</h3>
+            <p>Files are stored inside the app's <code>local_data/storage</code> folder. Maximum capacity is 1.5 GB.</p>
+            <div class="storage-large">
+              <div class="meter large"><i id="storageLargeBar"></i></div>
+              <strong id="storageLargeText">0 MB used</strong>
+            </div>
+            <div class="action-row">
+              <button id="libraryUploadButton" class="primary-btn">Add PDFs</button>
+              <button id="openFolderButton" class="secondary-btn">Open storage folder</button>
+            </div>
+          </article>
+          <div id="fileLibrary" class="file-library"></div>
+        </div>
+      </section>
+
+      <section id="graph" class="view">
+        <div class="graph-layout">
+          <article class="card controls-card">
+            <p class="eyebrow">Interactive mathematics</p>
+            <h3>Function controls</h3>
+            <label>
+              Function f(x)
+              <input id="functionInput" type="text" value="x^2 - 4" spellcheck="false" />
+            </label>
+            <label>
+              Tangent point x = <span id="x0Value">1.0</span>
+              <input id="x0Slider" type="range" min="-5" max="5" value="1" step="0.1" />
+            </label>
+            <div class="range-pair">
+              <label>Area start a<input id="areaA" type="number" value="-2" step="0.5" /></label>
+              <label>Area end b<input id="areaB" type="number" value="2" step="0.5" /></label>
+            </div>
+            <div class="toggle-list">
+              <label><input id="showDerivative" type="checkbox" checked /> Show numerical derivative</label>
+              <label><input id="showTangent" type="checkbox" checked /> Show tangent line</label>
+              <label><input id="showArea" type="checkbox" checked /> Shade signed area</label>
+            </div>
+            <button id="drawGraph" class="primary-btn full-width">Update graph</button>
+            <p id="graphError" class="error-text"></p>
+            <div class="metric-grid">
+              <div><span>f(x₀)</span><strong id="fx0Metric">—</strong></div>
+              <div><span>f′(x₀)</span><strong id="slopeMetric">—</strong></div>
+              <div><span>∫ₐᵇ f(x)dx</span><strong id="areaMetric">—</strong></div>
+            </div>
+          </article>
+
+          <article class="card canvas-card">
+            <div class="canvas-header">
+              <div><p class="eyebrow">Visual meaning</p><h3>Graph, tangent and area</h3></div>
+              <div class="legend">
+                <span><i class="line function-line"></i>f(x)</span>
+                <span><i class="line derivative-line"></i>f′(x)</span>
+                <span><i class="line tangent-line"></i>Tangent</span>
+              </div>
+            </div>
+            <canvas id="graphCanvas" width="1000" height="620"></canvas>
+            <div class="concept-note"><strong>Concept:</strong> the derivative is instantaneous gradient. A definite integral is signed area between the graph and the x-axis.</div>
+          </article>
+        </div>
+      </section>
+
+
+      <section id="periodic" class="view">
+        <div class="periodic-layout">
+          <article class="card periodic-card">
+            <div class="periodic-header">
+              <div><p class="eyebrow">A Level chemistry reference</p><h3>Interactive periodic table</h3></div>
+              <input id="elementSearch" type="search" placeholder="Search name, symbol or atomic number" aria-label="Search periodic table" />
+            </div>
+            <div class="periodic-scroll">
+              <div id="periodicTable" class="periodic-table" aria-label="Periodic table of elements"></div>
+            </div>
+            <div class="periodic-legend">
+              <span data-category="alkali-metal">Alkali metals</span><span data-category="alkaline-earth">Alkaline earths</span>
+              <span data-category="transition">Transition metals</span><span data-category="post-transition">Post-transition</span>
+              <span data-category="metalloid">Metalloids</span><span data-category="nonmetal">Non-metals</span>
+              <span data-category="halogen">Halogens</span><span data-category="noble-gas">Noble gases</span>
+              <span data-category="lanthanide">Lanthanides</span><span data-category="actinide">Actinides</span>
+            </div>
+          </article>
+          <aside id="elementDetails" class="card element-details">
+            <p class="eyebrow">Element details</p>
+            <div class="element-placeholder"><strong>Select an element</strong><p>Click any tile to view atomic number, relative atomic mass, group, period, electron configuration and common oxidation-state guidance.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="practice" class="view">
+        <div class="practice-header">
+          <div><p class="eyebrow">Guided revision</p><h3>Practice questions</h3><p>Fresh questions are selected from the bundled 58,000-question offline bank.</p></div>
+          <select id="practiceFilter">
+            <option value="all">All topics</option>
+            <option value="maths">Mathematics</option>
+            <option value="physics">Physics</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="biology">Biology</option>
+            <option value="igcse">IGCSE</option>
+            <option value="alevel">AS & A Level</option>
+          </select>
+        </div>
+        <div id="practiceGrid" class="practice-grid"></div>
+      </section>
+
+      <section id="about" class="view">
+        <article class="card about-card">
+          <p class="eyebrow">Settings and local storage</p>
+          <h3>Keep the tutor tidy and under its storage limit</h3>
+
+          <div class="storage-settings-panel">
+            <div>
+              <h4>Storage cleanup</h4>
+              <p id="settingsStorageText">0 MB used of 1.5 GB. A reminder appears after usage passes 600 MB.</p>
+            </div>
+            <div class="meter large"><i id="settingsStorageBar"></i></div>
+            <p class="storage-threshold-note">At more than 600 MB, the app reminds you to delete unused PDFs or files. The hard local storage limit is 1.5 GB.</p>
+            <div class="settings-action-row">
+              <button id="settingsManageFiles" class="primary-btn" type="button">Manage stored PDFs</button>
+              <button id="settingsOpenFolder" class="secondary-btn" type="button">Open storage folder</button>
+            </div>
+          </div>
+
+          <div class="profile-settings-panel">
+            <div>
+              <h4>Local user identity</h4>
+              <p id="settingsProfileText">Signed in with a device-bound Chatbot ID.</p>
+            </div>
+            <div class="profile-id-row">
+              <span class="small-label">Chatbot ID</span>
+              <strong id="settingsChatbotId">—</strong>
+              <button id="copyChatbotId" class="secondary-btn" type="button">Copy Chatbot ID</button>
+            </div>
+            <p class="storage-threshold-note">Email and phone are optional local contact matches. Offline mode cannot prove ownership or send recovery messages; use the one-time recovery code to reset a PIN.</p>
+          </div>
+
+          <div class="name-settings-panel">
+            <div>
+              <h4>App name</h4>
+              <p>Default: <strong>tutor Chatbot</strong>. Change the name shown inside the app at any time. You may also rename the copied folder or disk-image file normally in Windows or macOS.</p>
+            </div>
+            <label for="appNameInput">Displayed app name</label>
+            <div class="name-settings-row">
+              <input id="appNameInput" type="text" maxlength="40" value="tutor Chatbot" autocomplete="off" />
+              <button id="saveAppName" class="primary-btn" type="button">Save name</button>
+              <button id="resetAppName" class="secondary-btn" type="button">Reset default</button>
+            </div>
+            <p id="appNameStatus" class="success-text" aria-live="polite"></p>
+          </div>
+          <div class="about-grid">
+            <div><h4>Computer access</h4><p>The server binds to <code>127.0.0.1</code>, so it is accessible only on your computer. The browser receives files only after you drag them in or choose them.</p></div>
+            <div><h4>Local identity</h4><p>Each person has a unique Chatbot ID tied to this Device ID. A PIN and one-time recovery code protect the local profile. Optional email and phone are saved only as hashes; no online account is created.</p></div>
+            <div><h4>PDF limits</h4><p>Upload or select at most three PDFs per chat, with a combined size of 25 MB. The local library enforces a 1.5 GB maximum and shows a cleanup reminder above 600 MB.</p></div>
+            <div><h4>Free local mode</h4><p>SymPy handles recognised algebra, calculus, physics formulas, chemistry calculations, biology calculations and equation balancing. Text-based PDFs are read locally with pypdf.</p></div>
+            <div><h4>Offline study pack</h4><p>Includes 290,000 generated practice questions in a roughly 75 MB lazy-loaded database, structured formula/topic data and four original handbooks: <a href="/api/study/pdf?name=mathematics_revision_handbook.pdf" target="_blank">Maths</a>, <a href="/api/study/pdf?name=physics_revision_handbook.pdf" target="_blank">Physics</a>, <a href="/api/study/pdf?name=chemistry_revision_handbook.pdf" target="_blank">Chemistry</a>, <a href="/api/study/pdf?name=biology_revision_handbook.pdf" target="_blank">Biology</a>. Quick pages: <a href="/study_pack/pages/mathematics.html" target="_blank">Maths</a>, <a href="/study_pack/pages/physics.html" target="_blank">Physics</a>, <a href="/study_pack/pages/chemistry.html" target="_blank">Chemistry</a>, <a href="/study_pack/pages/biology.html" target="_blank">Biology</a>.</p></div>
+            <div><h4>Permission-based web</h4><p>Live search is off by default. The server enforces four searches per chat, classifies snippets locally, routes only maths/physics/chemistry/biology material to calculators, and leaves everything else for manual review.</p></div>
+            <div><h4>English + Burmese</h4><p>The interface supports English and Burmese. Zawgyi input can be converted locally to Unicode when the optional converter package is installed.</p></div><div><h4>Eight live chats</h4><p>Open up to eight independent chat workspaces, each with its own history, files, timer and four-search allowance.</p></div><div><h4>Compatibility</h4><p>The included start scripts create a Python virtual environment on Windows or macOS and install the required local packages.</p></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

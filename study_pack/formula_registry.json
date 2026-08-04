@@ -1,0 +1,175 @@
+{
+  "Physics": [
+    {
+      "name": "Newton second law",
+      "formula": "F = ma",
+      "aliases": [
+        "resultant force",
+        "net force",
+        "mass",
+        "acceleration"
+      ],
+      "units": "N, kg, m s^-2"
+    },
+    {
+      "name": "Hooke law",
+      "formula": "F = kx",
+      "aliases": [
+        "spring force",
+        "spring constant",
+        "extension",
+        "compression"
+      ],
+      "units": "N, N m^-1, m"
+    },
+    {
+      "name": "Centripetal force",
+      "formula": "F = mv^2/r",
+      "aliases": [
+        "centripetal",
+        "circular motion",
+        "radius",
+        "speed"
+      ],
+      "units": "N, kg, m s^-1, m"
+    },
+    {
+      "name": "Wave speed",
+      "formula": "v = f lambda",
+      "aliases": [
+        "frequency",
+        "wavelength"
+      ],
+      "units": "m s^-1, Hz, m"
+    },
+    {
+      "name": "Ohm law",
+      "formula": "V = IR",
+      "aliases": [
+        "voltage",
+        "current",
+        "resistance"
+      ],
+      "units": "V, A, ohm"
+    }
+  ],
+  "Chemistry": [
+    {
+      "name": "Amount from mass",
+      "formula": "n = m/M",
+      "aliases": [
+        "moles",
+        "mass",
+        "molar mass"
+      ],
+      "units": "mol, g, g mol^-1"
+    },
+    {
+      "name": "Concentration",
+      "formula": "c = n/V",
+      "aliases": [
+        "concentration",
+        "volume",
+        "amount"
+      ],
+      "units": "mol dm^-3, dm3"
+    },
+    {
+      "name": "Ideal gas",
+      "formula": "pV = nRT",
+      "aliases": [
+        "pressure",
+        "gas volume",
+        "temperature"
+      ],
+      "units": "Pa, m3, mol, K"
+    },
+    {
+      "name": "Calorimetry",
+      "formula": "q = mc deltaT",
+      "aliases": [
+        "heat",
+        "specific heat capacity",
+        "temperature change"
+      ],
+      "units": "J, g, J g^-1 K^-1"
+    },
+    {
+      "name": "pH",
+      "formula": "pH = -log10[H+]",
+      "aliases": [
+        "hydrogen ion concentration",
+        "acid"
+      ],
+      "units": "mol dm^-3"
+    }
+  ],
+  "Biology": [
+    {
+      "name": "Magnification",
+      "formula": "M = image size / actual size",
+      "aliases": [
+        "microscope",
+        "image length",
+        "actual length"
+      ],
+      "units": "same length units"
+    },
+    {
+      "name": "Cardiac output",
+      "formula": "CO = heart rate x stroke volume",
+      "aliases": [
+        "pulse",
+        "stroke volume"
+      ],
+      "units": "dm3 min^-1"
+    },
+    {
+      "name": "Capture-recapture",
+      "formula": "N = (marked first x total second)/recaptured",
+      "aliases": [
+        "population estimate",
+        "mark release recapture"
+      ],
+      "units": "organisms"
+    },
+    {
+      "name": "Hardy-Weinberg",
+      "formula": "p+q=1; p^2+2pq+q^2=1",
+      "aliases": [
+        "allele frequency",
+        "carrier frequency"
+      ],
+      "units": "proportion"
+    },
+    {
+      "name": "Chi-squared",
+      "formula": "chi^2 = sum((O-E)^2/E)",
+      "aliases": [
+        "observed",
+        "expected"
+      ],
+      "units": "dimensionless"
+    }
+  ],
+  "Mathematics": [
+    {
+      "name": "Quadratic formula",
+      "formula": "x=(-b±sqrt(b^2-4ac))/(2a)",
+      "aliases": [
+        "quadratic",
+        "roots"
+      ],
+      "units": "none"
+    },
+    {
+      "name": "Gradient",
+      "formula": "m=(y2-y1)/(x2-x1)",
+      "aliases": [
+        "slope",
+        "line"
+      ],
+      "units": "y units per x unit"
+    }
+  ]
+}

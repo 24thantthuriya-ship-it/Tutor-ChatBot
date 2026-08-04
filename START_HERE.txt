@@ -1,0 +1,45 @@
+tutor Chatbot v7.7 - START HERE
+
+WINDOWS
+1. Copy the tutor Chatbot folder from the ISO/ZIP to your computer.
+2. Install Python 3 and enable Add Python to PATH.
+3. Double-click tutor Chatbot.bat or start.bat.
+
+macOS
+1. Copy the tutor Chatbot folder from the ISO/ZIP to your computer.
+2. Right-click tutor Chatbot.command or start.command and choose Open.
+3. Keep Terminal open while using the tutor.
+
+SUBJECTS
+- IGCSE, AS Level and A Level Mathematics
+- Physics
+- Chemistry
+- Biology
+
+MAIN LIMITS
+- 8 live chats
+- 4 permission-based public searches per chat
+- 3 PDFs per batch or chat, 25 MB combined
+- 1.5 GB local uploaded-PDF storage
+- no OpenAI API or paid search API
+
+OFFLINE PACK
+- 290,000 generated practice questions
+- four original revision PDFs
+- four quick-reference pages
+- formula and topic data used by the local tutor
+
+Read README.md for the full guide.
+
+LAPTOP PROFILE
+- tuned for Intel Celeron N4020-class dual-core CPU and 4 GB RAM
+- 75 MB lazy-loaded study pack
+- maximum 4 local request workers
+
+DEVICE PROTECTION
+-----------------
+The first launch binds this copy to the current computer automatically. Do not copy the enrolled local_data folder to another computer. A copied enrolled installation will be blocked.
+
+LOCAL USER IDS
+--------------
+Each person on the enrolled computer can create a separate Chatbot ID and PIN. Save the one-time recovery code shown during registration. Optional email and phone values are stored only as local hashes and are not verified in offline mode.

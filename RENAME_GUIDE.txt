@@ -1,0 +1,15 @@
+tutor Chatbot — Rename guide
+
+Default disk-image filename: tutor Chatbot.iso
+Default copied app folder: tutor Chatbot
+
+Change the displayed name inside the app:
+1. Open About.
+2. Enter a new name under App name.
+3. Select Save name.
+
+Change the file or folder name:
+- Windows: right-click the ISO/ZIP/folder, choose Rename, and type the new name.
+- macOS: select the ISO/ZIP/folder, press Return, and type the new name.
+
+Renaming the outer file or copied folder does not change the local tutor data.

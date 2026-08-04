@@ -1,0 +1,715 @@
+{
+  "Mathematics": {
+    "General mathematics": {
+      "concepts": [
+        "show exact working before decimal approximation",
+        "state units for applied questions",
+        "check answers by substitution or estimation"
+      ],
+      "formulae": [
+        "index laws",
+        "standard form",
+        "bounds and significant figures"
+      ],
+      "checks": [
+        "use the requested accuracy",
+        "do not round intermediate values"
+      ]
+    },
+    "Algebra and equations": {
+      "concepts": [
+        "factorisation",
+        "linear and simultaneous equations",
+        "quadratics",
+        "inequalities"
+      ],
+      "formulae": [
+        "quadratic formula: x=(-b±sqrt(b^2-4ac))/(2a)",
+        "gradient=(change in y)/(change in x)"
+      ],
+      "checks": [
+        "substitute roots into the original equation",
+        "reverse inequality when multiplying by a negative"
+      ]
+    },
+    "Functions and graphs": {
+      "concepts": [
+        "domain and range",
+        "transformations",
+        "inverse and composite functions"
+      ],
+      "formulae": [
+        "y=f(x)+a shifts vertically",
+        "y=f(x-a) shifts right"
+      ],
+      "checks": [
+        "label intercepts and asymptotes",
+        "state excluded values"
+      ]
+    },
+    "Trigonometry": {
+      "concepts": [
+        "right-triangle ratios",
+        "sine and cosine rules",
+        "radians"
+      ],
+      "formulae": [
+        "sin=opposite/hypotenuse",
+        "cos=adjacent/hypotenuse",
+        "tan=opposite/adjacent",
+        "a/sin A=b/sin B",
+        "c^2=a^2+b^2-2ab cos C"
+      ],
+      "checks": [
+        "calculator angle mode",
+        "include all valid solutions in an interval"
+      ]
+    },
+    "Differentiation": {
+      "concepts": [
+        "gradient",
+        "stationary points",
+        "chain, product and quotient rules"
+      ],
+      "formulae": [
+        "d(x^n)/dx=nx^(n-1)",
+        "dy/dx=(dy/du)(du/dx)"
+      ],
+      "checks": [
+        "differentiate again to classify stationary points",
+        "include constants correctly"
+      ]
+    },
+    "Integration": {
+      "concepts": [
+        "reverse differentiation",
+        "definite area",
+        "substitution"
+      ],
+      "formulae": [
+        "integral x^n dx=x^(n+1)/(n+1)+C",
+        "area=integral y dx"
+      ],
+      "checks": [
+        "include +C for indefinite integrals",
+        "split areas crossing the axis"
+      ]
+    },
+    "Mechanics": {
+      "concepts": [
+        "kinematics",
+        "forces",
+        "moments",
+        "energy and momentum"
+      ],
+      "formulae": [
+        "v=u+at",
+        "s=ut+0.5at^2",
+        "v^2=u^2+2as"
+      ],
+      "checks": [
+        "choose a positive direction",
+        "draw a force diagram"
+      ]
+    },
+    "Probability and statistics": {
+      "concepts": [
+        "independent and mutually exclusive events",
+        "averages and spread",
+        "normal/binomial models"
+      ],
+      "formulae": [
+        "P(A union B)=P(A)+P(B)-P(A intersection B)",
+        "variance=E(X^2)-E(X)^2"
+      ],
+      "checks": [
+        "probabilities lie from 0 to 1",
+        "state hypotheses for tests"
+      ]
+    },
+    "Vectors": {
+      "concepts": [
+        "magnitude and direction",
+        "components",
+        "lines and intersections"
+      ],
+      "formulae": [
+        "|a|=sqrt(ax^2+ay^2)",
+        "r=a+lambda b"
+      ],
+      "checks": [
+        "distinguish scalar and vector quantities",
+        "verify intersection parameters"
+      ]
+    }
+  },
+  "Physics": {
+    "Measurements and units": {
+      "concepts": [
+        "SI units",
+        "uncertainty",
+        "significant figures",
+        "scalars and vectors"
+      ],
+      "formulae": [
+        "percentage uncertainty=(absolute uncertainty/value)x100%"
+      ],
+      "checks": [
+        "match significant figures to data",
+        "include unit conversions"
+      ]
+    },
+    "Motion": {
+      "concepts": [
+        "displacement, speed, velocity and acceleration",
+        "motion graphs",
+        "SUVAT"
+      ],
+      "formulae": [
+        "v=s/t",
+        "a=(v-u)/t",
+        "v^2=u^2+2as"
+      ],
+      "checks": [
+        "gradient and area meanings on graphs",
+        "state direction/sign convention"
+      ]
+    },
+    "Forces": {
+      "concepts": [
+        "resultant force",
+        "weight",
+        "Hooke law",
+        "circular motion",
+        "moments"
+      ],
+      "formulae": [
+        "F=ma",
+        "W=mg",
+        "F=kx",
+        "F=mv^2/r",
+        "moment=force x perpendicular distance"
+      ],
+      "checks": [
+        "use extension, not total spring length",
+        "centripetal force points toward centre"
+      ]
+    },
+    "Energy and power": {
+      "concepts": [
+        "work",
+        "kinetic and potential energy",
+        "efficiency",
+        "power"
+      ],
+      "formulae": [
+        "W=Fs",
+        "Ek=0.5mv^2",
+        "Ep=mgh",
+        "P=E/t",
+        "efficiency=useful/total"
+      ],
+      "checks": [
+        "track energy transfers",
+        "convert percentages to decimals"
+      ]
+    },
+    "Momentum": {
+      "concepts": [
+        "momentum conservation",
+        "impulse",
+        "collisions"
+      ],
+      "formulae": [
+        "p=mv",
+        "impulse=Ft=change in momentum"
+      ],
+      "checks": [
+        "choose a direction",
+        "include all objects in a closed system"
+      ]
+    },
+    "Waves": {
+      "concepts": [
+        "frequency, wavelength and speed",
+        "superposition",
+        "refraction and diffraction"
+      ],
+      "formulae": [
+        "v=f lambda",
+        "n=sin i/sin r"
+      ],
+      "checks": [
+        "use metres and seconds",
+        "distinguish amplitude from wavelength"
+      ]
+    },
+    "Electricity": {
+      "concepts": [
+        "charge, current, potential difference and resistance",
+        "series and parallel circuits",
+        "electrical power"
+      ],
+      "formulae": [
+        "Q=It",
+        "V=IR",
+        "P=VI",
+        "E=VQ"
+      ],
+      "checks": [
+        "series current and parallel voltage rules",
+        "use conventional current direction"
+      ]
+    },
+    "Thermal physics": {
+      "concepts": [
+        "specific heat capacity",
+        "latent heat",
+        "gas laws"
+      ],
+      "formulae": [
+        "Q=mc deltaT",
+        "Q=mL",
+        "pV=nRT"
+      ],
+      "checks": [
+        "temperature differences can use K or C",
+        "absolute temperature must use kelvin"
+      ]
+    },
+    "Fields": {
+      "concepts": [
+        "gravitational, electric and magnetic fields",
+        "potential"
+      ],
+      "formulae": [
+        "F=GmM/r^2",
+        "F=kQq/r^2",
+        "E=F/Q"
+      ],
+      "checks": [
+        "inverse-square distance is centre-to-centre",
+        "field direction is for positive test charge"
+      ]
+    },
+    "Nuclear physics": {
+      "concepts": [
+        "decay",
+        "half-life",
+        "binding energy"
+      ],
+      "formulae": [
+        "N=N0(1/2)^(t/t_half)",
+        "E=mc^2"
+      ],
+      "checks": [
+        "activity is random for one nucleus",
+        "balance nucleon and proton numbers"
+      ]
+    }
+  },
+  "Chemistry": {
+    "Atomic structure": {
+      "concepts": [
+        "protons, neutrons, electrons and isotopes",
+        "electron configurations",
+        "mass spectra"
+      ],
+      "formulae": [
+        "mass number=protons+neutrons"
+      ],
+      "checks": [
+        "ions change electron count, not proton count"
+      ]
+    },
+    "Amounts of substance": {
+      "concepts": [
+        "moles",
+        "molar mass",
+        "concentration",
+        "gas volume",
+        "stoichiometry"
+      ],
+      "formulae": [
+        "n=m/M",
+        "c=n/V",
+        "N=nNA",
+        "V=24.0n at RTP"
+      ],
+      "checks": [
+        "convert cm3 to dm3 by dividing by 1000",
+        "use balanced equation ratios"
+      ]
+    },
+    "Bonding and structure": {
+      "concepts": [
+        "ionic, covalent and metallic bonding",
+        "shapes and intermolecular forces"
+      ],
+      "formulae": [
+        "electron-pair repulsion predicts shape"
+      ],
+      "checks": [
+        "explain properties from particles and forces"
+      ]
+    },
+    "Energetics": {
+      "concepts": [
+        "enthalpy",
+        "calorimetry",
+        "Hess cycles",
+        "bond enthalpy"
+      ],
+      "formulae": [
+        "q=mc deltaT",
+        "deltaH=sum bonds broken-sum bonds formed"
+      ],
+      "checks": [
+        "state signs for exothermic/endothermic changes"
+      ]
+    },
+    "Kinetics": {
+      "concepts": [
+        "collision theory",
+        "rate equations",
+        "activation energy",
+        "catalysts"
+      ],
+      "formulae": [
+        "rate=k[A]^m[B]^n",
+        "Arrhenius: k=Ae^(-Ea/RT)"
+      ],
+      "checks": [
+        "orders come from data, not equation coefficients"
+      ]
+    },
+    "Equilibria": {
+      "concepts": [
+        "dynamic equilibrium",
+        "Kc and Kp",
+        "Le Chatelier"
+      ],
+      "formulae": [
+        "Kc=products/reactants using equilibrium concentrations"
+      ],
+      "checks": [
+        "omit pure solids and liquids",
+        "temperature changes K"
+      ]
+    },
+    "Acids, bases and buffers": {
+      "concepts": [
+        "Bronsted-Lowry theory",
+        "pH",
+        "Ka",
+        "buffers"
+      ],
+      "formulae": [
+        "pH=-log10[H+]",
+        "Ka=[H+][A-]/[HA]"
+      ],
+      "checks": [
+        "pH+pOH=14 only near 25 C",
+        "use equilibrium concentrations"
+      ]
+    },
+    "Redox and electrochemistry": {
+      "concepts": [
+        "oxidation states",
+        "half-equations",
+        "cell potentials"
+      ],
+      "formulae": [
+        "Ecell=Ecathode-Eanode"
+      ],
+      "checks": [
+        "balance atoms then charge",
+        "electrons cancel"
+      ]
+    },
+    "Periodicity": {
+      "concepts": [
+        "radius",
+        "ionisation energy",
+        "electronegativity",
+        "group trends"
+      ],
+      "formulae": [
+        "trend explanations use attraction, distance and shielding"
+      ],
+      "checks": [
+        "mention anomalies only with electron configuration"
+      ]
+    },
+    "Inorganic chemistry": {
+      "concepts": [
+        "group chemistry",
+        "transition elements",
+        "qualitative analysis"
+      ],
+      "formulae": [
+        "write ionic equations for precipitates and acid-base reactions"
+      ],
+      "checks": [
+        "state reagent, condition and observation"
+      ]
+    },
+    "Organic chemistry": {
+      "concepts": [
+        "functional groups",
+        "reagents and conditions",
+        "mechanisms",
+        "isomerism"
+      ],
+      "formulae": [
+        "track bonds broken and formed"
+      ],
+      "checks": [
+        "curly arrows start from an electron pair or bond"
+      ]
+    },
+    "Analytical chemistry": {
+      "concepts": [
+        "mass spectrometry",
+        "IR",
+        "NMR",
+        "chromatography"
+      ],
+      "formulae": [
+        "Rf=distance moved by solute/distance moved by solvent"
+      ],
+      "checks": [
+        "combine all evidence before assigning a structure"
+      ]
+    }
+  },
+  "Biology": {
+    "Cell structure": {
+      "concepts": [
+        "organelles",
+        "microscopy",
+        "magnification and resolution"
+      ],
+      "formulae": [
+        "magnification=image size/actual size"
+      ],
+      "checks": [
+        "convert image and actual size to the same units"
+      ]
+    },
+    "Biological molecules": {
+      "concepts": [
+        "carbohydrates, lipids, proteins and nucleic acids",
+        "food tests"
+      ],
+      "formulae": [
+        "condensation forms bonds; hydrolysis breaks them"
+      ],
+      "checks": [
+        "name reagent, condition and positive result"
+      ]
+    },
+    "Enzymes": {
+      "concepts": [
+        "active sites",
+        "temperature and pH effects",
+        "inhibition"
+      ],
+      "formulae": [
+        "rate=change/time",
+        "Q10=rate2/rate1 for a 10 C rise"
+      ],
+      "checks": [
+        "control variables in practical work"
+      ]
+    },
+    "Cell membranes and transport": {
+      "concepts": [
+        "diffusion",
+        "osmosis",
+        "active transport",
+        "water potential"
+      ],
+      "formulae": [
+        "water potential=solute potential+pressure potential"
+      ],
+      "checks": [
+        "water moves from higher to lower water potential"
+      ]
+    },
+    "Cell division": {
+      "concepts": [
+        "mitosis",
+        "meiosis",
+        "cell cycle"
+      ],
+      "formulae": [
+        "mitotic index=dividing cells/total cells"
+      ],
+      "checks": [
+        "link meiosis to variation and chromosome number"
+      ]
+    },
+    "Plant transport": {
+      "concepts": [
+        "xylem",
+        "phloem",
+        "transpiration",
+        "translocation"
+      ],
+      "formulae": [
+        "rate=distance/time"
+      ],
+      "checks": [
+        "distinguish mass flow from water cohesion-tension"
+      ]
+    },
+    "Human transport": {
+      "concepts": [
+        "heart",
+        "blood vessels",
+        "blood and circulation"
+      ],
+      "formulae": [
+        "cardiac output=heart rate x stroke volume"
+      ],
+      "checks": [
+        "convert cm3 to dm3 or litres where needed"
+      ]
+    },
+    "Gas exchange": {
+      "concepts": [
+        "surface-area adaptations",
+        "ventilation",
+        "diffusion gradients"
+      ],
+      "formulae": [
+        "surface area to volume ratio=SA/V"
+      ],
+      "checks": [
+        "link structure directly to diffusion rate"
+      ]
+    },
+    "Respiration": {
+      "concepts": [
+        "ATP",
+        "glycolysis",
+        "aerobic and anaerobic pathways"
+      ],
+      "formulae": [
+        "respiratory quotient=CO2 produced/O2 consumed"
+      ],
+      "checks": [
+        "distinguish breathing from cellular respiration"
+      ]
+    },
+    "Photosynthesis": {
+      "concepts": [
+        "light-dependent reactions",
+        "Calvin cycle",
+        "limiting factors"
+      ],
+      "formulae": [
+        "rate=oxygen produced/time"
+      ],
+      "checks": [
+        "identify the limiting factor from graph shape"
+      ]
+    },
+    "Homeostasis": {
+      "concepts": [
+        "negative feedback",
+        "blood glucose",
+        "temperature and kidneys"
+      ],
+      "formulae": [
+        "percentage change=(new-old)/old x100%"
+      ],
+      "checks": [
+        "name receptor, coordination centre and effector"
+      ]
+    },
+    "Coordination and response": {
+      "concepts": [
+        "nervous and hormonal communication",
+        "synapses",
+        "plant responses"
+      ],
+      "formulae": [
+        "speed=distance/time"
+      ],
+      "checks": [
+        "compare speed, duration and route of signals"
+      ]
+    },
+    "Inheritance": {
+      "concepts": [
+        "genes, alleles and chromosomes",
+        "monohybrid/dihybrid crosses",
+        "Hardy-Weinberg"
+      ],
+      "formulae": [
+        "p+q=1",
+        "p^2+2pq+q^2=1"
+      ],
+      "checks": [
+        "state assumptions for Hardy-Weinberg"
+      ]
+    },
+    "Variation and evolution": {
+      "concepts": [
+        "continuous/discontinuous variation",
+        "selection",
+        "speciation"
+      ],
+      "formulae": [
+        "mean=sum/n",
+        "standard deviation describes spread"
+      ],
+      "checks": [
+        "separate inherited variation from environmental effects"
+      ]
+    },
+    "Ecology": {
+      "concepts": [
+        "sampling",
+        "populations",
+        "food webs",
+        "nutrient cycles"
+      ],
+      "formulae": [
+        "population estimate=(marked first x total second)/recaptured"
+      ],
+      "checks": [
+        "sampling must be random or systematic and representative"
+      ]
+    },
+    "Biotechnology": {
+      "concepts": [
+        "fermentation",
+        "genetic engineering",
+        "PCR and electrophoresis"
+      ],
+      "formulae": [
+        "DNA copies approximately double each ideal PCR cycle"
+      ],
+      "checks": [
+        "include controls and contamination prevention"
+      ]
+    },
+    "Immunity and disease": {
+      "concepts": [
+        "pathogens",
+        "immune response",
+        "vaccination",
+        "antibiotics"
+      ],
+      "formulae": [
+        "incidence=new cases/population/time"
+      ],
+      "checks": [
+        "antibiotics do not treat viruses"
+      ]
+    }
+  }
+}

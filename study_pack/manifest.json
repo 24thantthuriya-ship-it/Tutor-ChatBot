@@ -1,0 +1,22 @@
+{
+  "version": "7.3",
+  "created": "2026-08-02",
+  "scope": "IGCSE, AS and A Level Mathematics, Physics, Chemistry and Biology",
+  "practice_questions": 290000,
+  "database_bytes": 73347072,
+  "pdfs": [
+    "mathematics_revision_handbook.pdf",
+    "physics_revision_handbook.pdf",
+    "chemistry_revision_handbook.pdf",
+    "biology_revision_handbook.pdf"
+  ],
+  "pages": [
+    "biology.html",
+    "chemistry.html",
+    "mathematics.html",
+    "physics.html"
+  ],
+  "hardware_profile": "Low-power dual-core Windows laptop with 4 GB RAM; lazy-loaded SQLite and capped server workers",
+  "target_study_pack_mb": 75,
+  "copyright": "Original summaries and generated practice questions. No third-party textbooks are included."
+}
