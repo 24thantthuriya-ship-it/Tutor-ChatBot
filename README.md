@@ -125,3 +125,14 @@ The tutor is not tied to one examination board. Formula conventions, constants, 
 On first launch, the app securely enrolls itself to the current computer. It stores only one-way hashes of stable hardware identifiers in two local locations. An enrolled copy moved to another computer is locked before sign-in. The displayed Device ID identifies the computer. Each local user receives a separate Chatbot ID signed with the device secret. The server checks both the device binding and the user profile signature; it does not trust a typed identifier by itself.
 
 This is an offline local lock, not tamper-proof digital-rights management. A brand-new, never-launched copy can enroll on the first device that opens it. Strong pre-download licensing requires a known target-device ID or a separate activation service.
+
+## Copyright and licensing
+
+Copyright © 2026 Thant Thu Ri Ya. All rights reserved.
+
+Chatbot 7.7 and its original code, documentation and design are proprietary.
+Third-party libraries are governed by their respective open-source licences.
+See [LICENSE.md](LICENSE.md) and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contact: [24.thant.thuriya@gmail.com](mailto:24.thant.thuriya@gmail.com).
