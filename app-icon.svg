@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="tutor Chatbot icon">
+  <defs>
+    <linearGradient id="g" x1="24" y1="20" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2f7d6c"/><stop offset="1" stop-color="#765fb1"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="58" fill="url(#g)"/>
+  <path d="M70 70h116a20 20 0 0 1 20 20v64a20 20 0 0 1-20 20h-51l-31 28v-28H70a20 20 0 0 1-20-20V90a20 20 0 0 1 20-20Z" fill="#fff" opacity=".96"/>
+  <path d="M84 131c19-35 31-48 48-48 12 0 21 7 21 18 0 16-20 22-20 38 0 10 6 17 19 17 8 0 15-3 22-9" fill="none" stroke="#2f7d6c" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="82" cy="108" r="7" fill="#765fb1"/><circle cx="177" cy="108" r="7" fill="#765fb1"/>
+</svg>
